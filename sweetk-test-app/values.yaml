@@ -2,12 +2,14 @@ replicaCount: 1
 
 image:
   repository: yeonjae0426/sweetk-test-app
-  tag: v0.1.0
+  tag: "v0.1.1"
   pullPolicy: IfNotPresent
 
 imagePullSecrets: []
-nameOverride: ""
-fullnameOverride: ""
+
+# 이름 고정 (실습에서 리소스명 깔끔하게)
+nameOverride: "sweetk-test-app"
+fullnameOverride: "sweetk-test-app"
 
 serviceAccount:
   create: true
@@ -25,6 +27,7 @@ service:
   type: ClusterIP
   port: 80
 
+# 컨테이너 실제 리스닝 포트 (FastAPI/uvicorn)
 containerPort: 8000
 
 ingress:
@@ -38,16 +41,13 @@ resources: {}
 
 autoscaling:
   enabled: false
-  minReplicas: 1
-  maxReplicas: 3
-  targetCPUUtilizationPercentage: 80
 
 volumes: []
 volumeMounts: []
 
+# GPU 노드로만 스케줄링 (노드 라벨이 실제로 role=gpu 일 때만)
 nodeSelector:
   role: gpu
 
 tolerations: []
 affinity: {}
-
